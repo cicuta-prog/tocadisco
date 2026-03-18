@@ -26,6 +26,7 @@ class TurntablePlayer {
     this._lowerArmTimer     = null;
     this._isScrubbing       = false;
     this._searchTimeout     = null;
+    this.shuffleEnabled     = false;
 
     // Referencias DOM
     this.dom = {
@@ -46,6 +47,7 @@ class TurntablePlayer {
       loginOverlay: document.getElementById('login-overlay'),
       btnLogin:     document.getElementById('btn-login'),
       btnLogout:    document.getElementById('btn-logout'),
+      btnShuffle:   document.getElementById('btn-shuffle'),
       statusMsg:    document.getElementById('status-msg'),
     };
 
@@ -147,6 +149,12 @@ class TurntablePlayer {
     const wasPaused = !this.isPlaying;
     this.isPlaying = !state.paused;
 
+    // Sincronizar estado de shuffle
+    if (typeof state.shuffle === 'boolean' && state.shuffle !== this.shuffleEnabled) {
+      this.shuffleEnabled = state.shuffle;
+      this.dom.btnShuffle.classList.toggle('active', this.shuffleEnabled);
+    }
+
     // Actualizar portada, título, artista
     if (track && track.id !== this.currentTrack?.id) {
       this.currentTrack = track;
@@ -224,6 +232,18 @@ class TurntablePlayer {
       method: 'POST',
       headers: { Authorization: `Bearer ${token}` },
     });
+  }
+
+  async toggleShuffle() {
+    if (!this.deviceId) return;
+    const token = await Auth.getValidToken();
+    const newState = !this.shuffleEnabled;
+    await fetch(`https://api.spotify.com/v1/me/player/shuffle?state=${newState}&device_id=${this.deviceId}`, {
+      method: 'PUT',
+      headers: { Authorization: `Bearer ${token}` },
+    });
+    this.shuffleEnabled = newState;
+    this.dom.btnShuffle.classList.toggle('active', newState);
   }
 
   async playUri(uri) {
@@ -408,6 +428,7 @@ class TurntablePlayer {
     this.dom.btnLogout.addEventListener('click', () => this._logout());
 
     // Transporte
+    this.dom.btnShuffle.addEventListener('click', () => this.toggleShuffle());
     this.dom.btnPlay.addEventListener('click', () => this.togglePlay());
     this.dom.btnPrev.addEventListener('click', () => this.prevTrack());
     this.dom.btnNext.addEventListener('click', () => this.nextTrack());
