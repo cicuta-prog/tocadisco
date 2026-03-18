@@ -408,6 +408,20 @@ body {
 }
 #btn-play:active { transform: scale(0.92) !important; }
 
+#btn-shuffle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 8px !important;
+}
+#btn-shuffle.active {
+  color: var(--accent) !important;
+  background: var(--accent-dim) !important;
+}
+#btn-shuffle.active:hover {
+  background: rgba(29, 185, 84, 0.25) !important;
+}
+
 /* Range inputs */
 input[type="range"] {
   -webkit-appearance: none;
