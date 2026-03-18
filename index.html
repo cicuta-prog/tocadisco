@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tocadisco</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="turntable-cabinet">
+
+    <!-- ── LOGIN OVERLAY ──────────────────────────────────────────────── -->
+    <div id="login-overlay">
+      <div class="login-logo">
+        <!-- Logo Spotify SVG -->
+        <svg viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#1DB954" d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.6 121.2c-1.5 2.5-4.8 3.3-7.3 1.8-20-12.2-45.2-15-74.9-8.2-2.9.7-5.7-1.1-6.4-3.9-.7-2.9 1.1-5.7 3.9-6.4 32.5-7.4 60.4-4.2 82.9 9.5 2.5 1.5 3.3 4.7 1.8 7.2zm10.3-22.9c-1.9 3.1-6 4.1-9.1 2.2-22.9-14.1-57.8-18.2-84.9-9.9-3.5 1-7.2-1-8.2-4.5-1-3.5 1-7.2 4.5-8.2 31-9.4 69.5-4.8 95.6 11.3 3.1 1.9 4.1 6 2.1 9.1zm.9-23.8c-27.5-16.3-72.8-17.8-99-9.8-4.2 1.3-8.7-1.1-10-5.3-1.3-4.2 1.1-8.7 5.3-10 30.1-9.1 80.1-7.4 111.7 11.4 3.8 2.2 5 7.1 2.8 10.9-2.2 3.7-7.1 5-10.8 2.8z"/>
+        </svg>
+        <h1>Tocadisco</h1>
+        <p>Conecta tu cuenta de Spotify Premium para comenzar a reproducir música.</p>
+      </div>
+      <button id="btn-login">
+        <svg width="20" height="20" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg">
+          <path fill="#000" d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.6 121.2c-1.5 2.5-4.8 3.3-7.3 1.8-20-12.2-45.2-15-74.9-8.2-2.9.7-5.7-1.1-6.4-3.9-.7-2.9 1.1-5.7 3.9-6.4 32.5-7.4 60.4-4.2 82.9 9.5 2.5 1.5 3.3 4.7 1.8 7.2zm10.3-22.9c-1.9 3.1-6 4.1-9.1 2.2-22.9-14.1-57.8-18.2-84.9-9.9-3.5 1-7.2-1-8.2-4.5-1-3.5 1-7.2 4.5-8.2 31-9.4 69.5-4.8 95.6 11.3 3.1 1.9 4.1 6 2.1 9.1zm.9-23.8c-27.5-16.3-72.8-17.8-99-9.8-4.2 1.3-8.7-1.1-10-5.3-1.3-4.2 1.1-8.7 5.3-10 30.1-9.1 80.1-7.4 111.7 11.4 3.8 2.2 5 7.1 2.8 10.9-2.2 3.7-7.1 5-10.8 2.8z"/>
+        </svg>
+        Conectar con Spotify
+      </button>
+    </div>
+
+    <!-- ── BOTÓN LOGOUT ─────────────────────────────────────────────── -->
+    <button id="btn-logout" title="Cerrar sesión">Salir</button>
+
+    <!-- ── BUSCADOR ────────────────────────────────────────────────────── -->
+    <div id="search-wrapper">
+      <input
+        id="search-input"
+        type="text"
+        placeholder="Buscar canción, artista o álbum..."
+        autocomplete="off"
+        spellcheck="false"
+      >
+      <ul id="search-results"></ul>
+    </div>
+
+    <!-- ── PLATO + VINILO + TONEARM ────────────────────────────────────── -->
+    <div id="platter-area">
+
+      <div id="platter">
+        <div id="record">
+
+          <!-- Overlay SVG: surcos decorativos y brillo -->
+          <svg id="groove-svg" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+            <!-- Borde exterior brillante -->
+            <circle cx="200" cy="200" r="194" fill="none" stroke="#fff" stroke-width="1.5"/>
+            <!-- Dead wax (zona interna suave) -->
+            <circle cx="200" cy="200" r="82"  fill="none" stroke="#fff" stroke-width="2"/>
+            <!-- Borde de la etiqueta -->
+            <circle cx="200" cy="200" r="68"  fill="rgba(0,0,0,0.2)"/>
+            <!-- Reflejo de luz (simula un rayo de luz en el vinilo) -->
+            <ellipse cx="120" cy="120" rx="75" ry="32"
+                     fill="none" stroke="rgba(255,255,255,0.7)" stroke-width="1.2"
+                     transform="rotate(-35 200 200)"/>
+            <!-- Segundo reflejo más tenue -->
+            <ellipse cx="280" cy="270" rx="50" ry="18"
+                     fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="0.8"
+                     transform="rotate(-35 200 200)"/>
+          </svg>
+
+          <!-- Etiqueta central con portada del álbum -->
+          <div id="label-center">
+            <img id="album-art" src="" alt="Portada del álbum">
+            <div id="spindle-hole"></div>
+          </div>
+
+        </div><!-- /record -->
+      </div><!-- /platter -->
+
+      <!-- ── BRAZO TONEARM ──────────────────────────────────────────── -->
+      <div id="tonearm-pivot">
+        <div id="tonearm">
+          <div id="needle"></div>
+        </div>
+      </div>
+
+    </div><!-- /platter-area -->
+
+    <!-- ── INFO DEL TRACK ──────────────────────────────────────────────── -->
+    <div id="track-info">
+      <div id="track-title">Busca una canción para comenzar</div>
+      <div id="track-artist"></div>
+    </div>
+
+    <!-- ── STATUS ──────────────────────────────────────────────────────── -->
+    <div id="status-msg"></div>
+
+    <!-- ── CONTROLES ────────────────────────────────────────────────────── -->
+    <div id="controls">
+
+      <div id="transport">
+        <button id="btn-prev" title="Anterior (←)">&#9664;&#9664;</button>
+        <button id="btn-play" title="Play/Pause (Espacio)">&#9654;</button>
+        <button id="btn-next" title="Siguiente (→)">&#9654;&#9654;</button>
+      </div>
+
+      <div id="progress-section">
+        <span id="time-current">0:00</span>
+        <input
+          type="range"
+          id="progress-bar"
+          min="0" max="100" value="0" step="0.1"
+          title="Progreso"
+        >
+        <span id="time-total">0:00</span>
+      </div>
+
+      <div id="volume-section">
+        <span title="Volumen">&#128266;</span>
+        <input
+          type="range"
+          id="volume-bar"
+          min="0" max="1" value="0.8" step="0.01"
+          title="Volumen (↑↓)"
+        >
+      </div>
+
+    </div><!-- /controls -->
+
+  </div><!-- /turntable-cabinet -->
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="auth.js"></script>
+  <script src="player.js"></script>
+</body>
+</html>
